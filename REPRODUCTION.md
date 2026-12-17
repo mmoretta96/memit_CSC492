@@ -90,13 +90,28 @@ NumPy 1.25.2.
 
 ## 7. Implementation
 
-Experimental implementation and source code annotations
-are in progress.
+I used the original MEMIT implementation to simultaneously
+modify two factual associations within GPT-2 XL. The
+algorithm updated the feedforward weight matrices in
+transformer layers 13 through 17.
+
+I created memit_reproduction.py to record and compare
+next-token predictions and probabilities before and after
+applying MEMIT.
 
 ## 8. Experimental Results
 
-Results will be recorded following execution.
+The experiment achieved the following results:
 
+- Efficacy: 100% (2/2)
+- Generalization: 0% (0/2)
+- Specificity: 75% (3/4)
+
+The editing procedure required 52.10 seconds and consumed
+7.32 GB of peak GPU memory.
+
+Complete results are available in
+[EXPERIMENT_RESULTS.md] (EXPERIMENT_RESULTS.md).
 ## 9. Acknowledgments
 
 This project builds upon the original MEMIT implementation
