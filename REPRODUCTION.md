@@ -29,15 +29,14 @@ targeted updates to transformer feedforward weight matrices.
 
 ## 3. Experimental Design
 
-Two factual associations will be modified simultaneously.
+Two factual associations were modified simultaneously.
 
 | Subject | Original Association | Requested Association |
 |---------|----------------------|-----------------------|
 | LeBron James | Basketball | Football |
 | Michael Jordan | Basketball | Baseball |
 
-The model's predictions will be recorded before and after
-the MEMIT algorithm is applied.
+The models predictions were recorded before and after applying the MEMIT algorithm.
 
 ## 4. Evaluation Criteria
 
@@ -111,7 +110,7 @@ The editing procedure required 52.10 seconds and consumed
 7.32 GB of peak GPU memory.
 
 Complete results are available in
-[EXPERIMENT_RESULTS.md] (EXPERIMENT_RESULTS.md).
+[EXPERIMENT_RESULTS.md](EXPERIMENT_RESULTS.md).
 ## 9. Acknowledgments
 
 This project builds upon the original MEMIT implementation
