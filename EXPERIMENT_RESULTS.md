@@ -88,3 +88,26 @@ with the configured environment activated.
 
 The complete numerical results are available in
 reproduction_results/memit_results.csv.
+
+## Additional Observations
+
+One interesting finding was that the model achieved
+0% generalization despite increasing the probability of
+both requested answers under alternative prompt structures.
+
+For LeBron James, the probability of football increased
+from 0.0153% to 2.0893%. For Michael Jordan, the probability
+of baseball increased from 0.0438% to 11.5959%.
+
+This suggests that evaluating only the highest-probability
+token can overlook changes in the underlying probability
+distribution.
+
+Another limitation involved the specificity metric.
+For the prompt "The capital of France is", the model
+predicted "the" both before and after editing. This was
+classified as a successful specificity result because
+the prediction remained unchanged.
+
+This illustrates the distinction between prediction
+stability and factual accuracy.
