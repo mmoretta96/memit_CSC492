@@ -166,6 +166,8 @@ def execute_memit(
             module_template=hparams.layer_module_tmp,
             fact_token_strategy=hparams.fact_token,
         )[1].T
+        # Earlier edits change later activations. Measure the remaining
+        # gap again before updating each layer.
         targets = zs - cur_zs
         print("z error", torch.linalg.norm(targets, dim=0).mean())
 
@@ -193,10 +195,15 @@ def execute_memit(
             targets.double(),
         )
 
+        # Each column of K represents one edit. The two subjects share
+        # one solve. The second moment penalizes changes in directions
+        # that frequently activate on the reference data.
         adj_k = torch.linalg.solve(
             hparams.mom2_update_weight * cov.double() + layer_ks @ layer_ks.T,
             layer_ks,
         )
+        # With layers 13 through 17, layer 13 gets one fifth of the gap.
+        # Layer 17 gets all of the gap that remains at that point.
         resid = targets / (len(hparams.layers) - i)  # Distribute residual across layers
         upd_matrix = resid @ adj_k.T
 

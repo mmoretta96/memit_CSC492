@@ -99,6 +99,8 @@ def compute_z(
         return cur_out
 
     # Optimizer
+    # Adam adjusts only the temporary shift at the subject token.
+    # The model weights stay frozen while we find a target activation.
     opt = torch.optim.Adam([delta], lr=hparams.v_lr)
     nethook.set_requires_grad(False, model)
 
@@ -153,6 +155,8 @@ def compute_z(
             torch.norm(delta) / torch.norm(target_init) ** 2
         )
         # weight_decay = hparams.v_weight_decay * torch.norm(delta) ** 2
+        # NLL rewards the requested answer. KL limits drift on a separate
+        # prompt, and the norm penalty discourages a large shift.
         loss = nll_loss + kl_loss + weight_decay
         print(
             f"loss {np.round(loss.item(), 3)} = {np.round(nll_loss.item(), 3)} + {np.round(kl_loss.item(), 3)} + {np.round(weight_decay.item(), 3)} "

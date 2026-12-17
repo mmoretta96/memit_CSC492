@@ -36,6 +36,8 @@ def compute_ks(
         fact_token_strategy=hparams.fact_token,
     )[0]
 
+    # Group the projection inputs by subject and context type.
+    # Each subject needs its own key for the joint weight update.
     context_type_lens = [0] + [len(context_type) for context_type in context_templates]
     context_len = sum(context_type_lens)
     context_type_csum = np.cumsum(context_type_lens).tolist()
@@ -46,5 +48,7 @@ def compute_ks(
         for j in range(len(context_type_csum) - 1):
             start, end = context_type_csum[j], context_type_csum[j + 1]
             tmp.append(layer_ks[i + start : i + end].mean(0))
+        # Averaging the group means gives the bare prompt the same
+        # weight as the entire group of generated contexts.
         ans.append(torch.stack(tmp, 0).mean(0))
     return torch.stack(ans, dim=0)
