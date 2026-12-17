@@ -1,3 +1,86 @@
+# CSC 492 — Large Language Models Final Project
+
+## Reproduction of Mass-Editing Memory in a Transformer (MEMIT)
+
+**Student:** Matthew Moretta  
+**University:** University of Rhode Island  
+**Course:** CSC 492 — Large Language Models  
+**Semester:** Fall 2026  
+**Original Publication:** ICLR 2023
+
+## Project Overview
+
+This project reproduces a small-scale factual knowledge
+editing experiment using the MEMIT algorithm and a
+pretrained GPT-2 XL language model.
+
+The experiment investigates whether multiple factual
+associations can be modified simultaneously through targeted
+updates to transformer feedforward weight matrices.
+
+## Project Contributions
+
+| File | Description |
+|---|---|
+| [Experimental implementation](memit_reproduction.py) | Commented Python reproduction |
+| [Reproduction documentation](REPRODUCTION.md) | Methodology and environment configuration |
+| [Experimental results](EXPERIMENT_RESULTS.md) | Results and interpretation |
+| [Raw results](reproduction_results/memit_results.csv) | Recorded prediction probabilities |
+| [MEMIT algorithm](memit/memit_main.py) | Annotated weight update procedure |
+| [Key computation](memit/compute_ks.py) | Annotated key representation extraction |
+| [Target computation](memit/compute_z.py) | Annotated target representation optimization |
+
+## Experimental Results
+
+| Evaluation Metric | Result |
+|---|---:|
+| Efficacy | 100% (2/2) |
+| Generalization | 0% (0/2) |
+| Specificity | 75% (3/4) |
+
+| Subject | Original Prediction | Edited Prediction |
+|---|---|---|
+| LeBron James | Basketball | Football |
+| Michael Jordan | Basketball | Baseball |
+
+## Computational Resources
+
+- University of Rhode Island Unity HPC
+- NVIDIA A16 GPU
+- GPT-2 XL (1.56 billion parameters)
+- Editing runtime of 52.10 seconds
+- Peak GPU memory consumption of 7.32 GB
+- Transformer layers 13–17 modified
+
+## How to Run
+
+After configuring the environment and caching GPT-2 XL,
+execute the following command from the repository root.
+
+```bash
+python -u memit_reproduction.py
+```
+
+## Scope and Limitations
+
+This project reproduces a subset of the original research
+methodology using two simultaneous factual edits and eight
+evaluation prompts. The reported metrics use simplified
+next-token evaluation criteria.
+
+## Acknowledgments
+
+This repository is a fork of the original MEMIT implementation
+developed by Meng et al. The original algorithm and license
+have been preserved.
+
+- [Original Research Paper](https://arxiv.org/abs/2210.07229)
+- [Original GitHub Repository](https://github.com/kmeng01/memit)
+
+---
+
+# Original Repository Documentation
+
 # MEMIT: Mass-Editing Memory in a Transformer
 
 Editing thousands of facts into a transformer memory at once.
