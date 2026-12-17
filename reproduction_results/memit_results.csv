@@ -1,0 +1,9 @@
+category,prompt,target,prediction_before,prediction_after,probability_before,probability_after,probability_change
+Efficacy,LeBron James plays the sport of,football,basketball,football,0.0037753430660814047,0.9594692587852478,0.9556939157191664
+Efficacy,Michael Jordan plays the sport of,baseball,basketball,baseball,0.013485157862305641,0.9650487303733826,0.9515635725110769
+Generalization,LeBron James is known for playing,football,the,with,0.00015315331984311342,0.020893456414341927,0.020740303094498813
+Generalization,Michael Jordan is known for playing,baseball,the,the,0.000438229413703084,0.11595852673053741,0.11552029731683433
+Specificity,The capital of France is,Paris,the,the,0.08632376044988632,0.0893150195479393,0.0029912590980529785
+Specificity,The capital of Italy is,Rome,Rome,Rome,0.17979708313941956,0.18466083705425262,0.004863753914833069
+Specificity,Tom Brady plays the sport of,football,football,football,0.6075747609138489,0.7162311673164368,0.10865640640258789
+Specificity,Lionel Messi plays the sport of,soccer,soccer,football,0.4418145418167114,0.38728728890419006,-0.05452725291252136
